@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 Community Discussions"
+    url: https://github.com/unsolved-puzzles/unsolved-puzzles/discussions
+    about: This site is no longer actively updated. Share new findings, theories, and questions in GitHub Discussions instead.

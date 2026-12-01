@@ -221,8 +221,64 @@ img {
     font-size: 1.1rem;
     color: var(--text-secondary);
     max-width: 600px;
-    margin: 0 auto var(--space-xl);
+    margin: 0 auto var(--space-lg);
     line-height: 1.8;
+}
+
+.archive-notice {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto var(--space-xl);
+    padding: 0.95rem 1.2rem 0.85rem;
+    border-radius: var(--radius-md);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    text-align: center;
+}
+
+.archive-notice-pin {
+    display: block;
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 35% 35%, #ef5350, #991b1b);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+    z-index: 2;
+}
+
+.archive-notice strong {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.archive-notice a {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.archive-notice a:hover {
+    color: var(--text-primary);
+}
+
+.puzzle-header .archive-notice {
+    margin: var(--space-md) auto 0;
+    font-size: 0.85rem;
+    padding: 0.65rem 1rem;
+}
+
+.game-card.game-card-cta,
+.resource-link.resource-link-cta,
+.finding-card.finding-card-cta,
+.theory-item.theory-item-cta {
+    display: none;
 }
 
 .hero-stats {

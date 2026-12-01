@@ -345,7 +345,7 @@ function initArchiveNotice() {
         notice = document.createElement('div');
         notice.className = 'archive-notice';
         notice.setAttribute('role', 'status');
-        notice.innerHTML = '<a class="archive-notice-pin" href="https://github.com/unsolved-puzzles/unsolved-puzzles/issues/432" target="_blank" rel="noopener" aria-label="Discuss and react to this notice on GitHub"></a><strong>Archive notice:</strong> This site is no longer actively updated. Existing puzzle pages, live votes, and <a href="https://github.com/unsolved-puzzles/unsolved-puzzles/discussions" target="_blank">GitHub Discussions</a> remain open.';
+        notice.innerHTML = '<a class="archive-notice-pin" href="https://github.com/unsolved-puzzles/unsolved-puzzles/issues/432" target="_blank" rel="noopener" aria-label="Discuss and react to this notice on GitHub"></a><span class="archive-notice-text"><strong>Archive notice:</strong> This site is no longer actively updated. Existing puzzle pages, live votes, and <a href="https://github.com/unsolved-puzzles/unsolved-puzzles/discussions" target="_blank">GitHub Discussions</a> remain open.</span>';
         puzzleHeader.appendChild(notice);
     }
 

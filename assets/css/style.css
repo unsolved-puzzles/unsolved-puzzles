@@ -267,11 +267,12 @@ img {
     align-items: center;
     justify-content: flex-end;
     flex-shrink: 0;
+    max-width: 96px;
 }
 
 .archive-notice-reactions .vote-reactions {
     justify-content: flex-end;
-    gap: 0.25rem;
+    gap: 0.2rem 0.25rem;
 }
 
 .archive-notice-reactions .vote-reaction {
@@ -294,6 +295,7 @@ img {
 
     .archive-notice-reactions {
         width: 100%;
+        max-width: none;
     }
 }
 

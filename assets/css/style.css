@@ -253,6 +253,17 @@ img {
     z-index: 2;
 }
 
+.archive-notice-reactions {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.55rem;
+}
+
+.archive-notice-reactions .vote-reaction {
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
 .archive-notice strong {
     color: var(--accent-gold);
     font-weight: 600;

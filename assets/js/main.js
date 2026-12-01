@@ -272,22 +272,84 @@ function initLightbox() {
     });
 }
 
-// ── Archive Notice (Subpages) ─────────────────────────────────
+// ── Archive Notice (Subpages & Live Reactions) ────────────────
+
+function loadArchiveNoticeReactions(notice) {
+    const ISSUE_NUM = 432;
+    const CACHE_KEY = 'up_issue_' + ISSUE_NUM;
+    const CACHE_TTL = 5 * 60 * 1000;
+    const REACTION_MAP = [
+        { key: '+1', emoji: '👍' },
+        { key: '-1', emoji: '👎' },
+        { key: 'laugh', emoji: '😄' },
+        { key: 'hooray', emoji: '🎉' },
+        { key: 'confused', emoji: '😕' },
+        { key: 'heart', emoji: '❤️' },
+        { key: 'rocket', emoji: '🚀' },
+        { key: 'eyes', emoji: '👀' },
+    ];
+
+    function render(issue) {
+        if (!issue || !issue.reactions) return;
+        const spans = REACTION_MAP
+            .filter(r => issue.reactions[r.key] > 0)
+            .map(r => '<span class="vote-reaction">' + r.emoji + '<span class="vote-count">' + issue.reactions[r.key] + '</span></span>');
+        if (issue.comments > 0) {
+            spans.push('<span class="vote-reaction">💬<span class="vote-count">' + issue.comments + '</span></span>');
+        }
+        if (!spans.length) return;
+        let row = notice.querySelector('.archive-notice-reactions');
+        if (!row) {
+            row = document.createElement('div');
+            row.className = 'archive-notice-reactions';
+            notice.appendChild(row);
+        }
+        row.innerHTML = '<span class="vote-reactions">' + spans.join('') + '</span>';
+    }
+
+    try {
+        const cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Date.now() - parsed.ts < CACHE_TTL) {
+                render(parsed.data);
+                return;
+            }
+        }
+    } catch (_) {}
+
+    fetch('https://api.github.com/repos/unsolved-puzzles/unsolved-puzzles/issues/' + ISSUE_NUM, {
+        headers: { Accept: 'application/vnd.github+json' }
+    })
+        .then(r => (r.ok ? r.json() : null))
+        .then(issue => {
+            if (!issue) return;
+            try {
+                sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: issue }));
+            } catch (_) {}
+            render(issue);
+        })
+        .catch(() => {});
+}
 
 function initArchiveNotice() {
     document.querySelectorAll('.header-nav a[href*="/issues/new"]').forEach(link => {
         link.remove();
     });
 
-    if (document.querySelector('.archive-notice')) return;
-    const puzzleHeader = document.querySelector('.puzzle-header');
-    if (!puzzleHeader) return;
+    let notice = document.querySelector('.archive-notice');
+    if (!notice) {
+        const puzzleHeader = document.querySelector('.puzzle-header');
+        if (!puzzleHeader) return;
 
-    const notice = document.createElement('div');
-    notice.className = 'archive-notice';
-    notice.setAttribute('role', 'status');
-    notice.innerHTML = '<a class="archive-notice-pin" href="https://github.com/unsolved-puzzles/unsolved-puzzles/issues/432" target="_blank" rel="noopener" aria-label="Discuss and react to this notice on GitHub"></a><strong>Archive notice:</strong> This site is no longer actively updated. Existing puzzle pages, live votes, and <a href="https://github.com/unsolved-puzzles/unsolved-puzzles/discussions" target="_blank">GitHub Discussions</a> remain open.';
-    puzzleHeader.appendChild(notice);
+        notice = document.createElement('div');
+        notice.className = 'archive-notice';
+        notice.setAttribute('role', 'status');
+        notice.innerHTML = '<a class="archive-notice-pin" href="https://github.com/unsolved-puzzles/unsolved-puzzles/issues/432" target="_blank" rel="noopener" aria-label="Discuss and react to this notice on GitHub"></a><strong>Archive notice:</strong> This site is no longer actively updated. Existing puzzle pages, live votes, and <a href="https://github.com/unsolved-puzzles/unsolved-puzzles/discussions" target="_blank">GitHub Discussions</a> remain open.';
+        puzzleHeader.appendChild(notice);
+    }
+
+    loadArchiveNoticeReactions(notice);
 }
 
 // ── Init ──────────────────────────────────────────────────────

@@ -2,10 +2,8 @@
   "days": [
     {
       "date": "2026-12-15",
-      "milestone": "Noita's Eye Puzzle was solved, with the 9 decrypted messages published to Reddit and the Noita Discord (see the Noita Wiki).",
-      "milestone_links": [
-        { "phrase": "Noita's Eye Puzzle", "url": "noita/eye-puzzle.html" },
-        { "phrase": "Noita Wiki", "url": "https://noita.wiki.gg/wiki/Eye_Messages#Solution" }
+      "contributions": [
+        { "game": "Noita", "kind": "Solved", "puzzle": "The Eye Puzzle", "text": "All 9 eye messages decrypted", "url": "noita/eye-puzzle.html" }
       ]
     },
     {

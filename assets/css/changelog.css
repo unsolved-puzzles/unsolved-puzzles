@@ -130,6 +130,10 @@
     color: #34d399;
 }
 
+.cl-kind[data-kind="Solved"] {
+    color: #2ecc71;
+}
+
 .cl-kind-job {
     font-size: 0.68rem;
     text-transform: uppercase;

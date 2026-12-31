@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Eye Puzzle | Noita | Unsolved Puzzles</title>
-    <meta name="description" content="9 eye glyph messages in Noita's parallel worlds. A pure cryptography puzzle with 83 unique symbols, confirmed by devs to contain a real message. Still unsolved after 5+ years.">
+    <meta name="description" content="9 eye glyph messages in Noita's parallel worlds. A pure cryptography puzzle with 83 unique symbols, solved and published on December 15, 2026.">
     <link rel="canonical" href="https://unsolved-puzzles.github.io/unsolved-puzzles/noita/eye-puzzle.html">
     <link rel="icon" href="../assets/img/favicon.ico?v=2" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" href="../assets/img/favicon.png?v=2" sizes="32x32">
@@ -14,7 +14,7 @@
         "@type": "WebPage",
         "name": "The Eye Messages",
         "url": "https://unsolved-puzzles.github.io/unsolved-puzzles/noita/eye-puzzle.html",
-        "dateModified": "2026-08-01"
+        "dateModified": "2026-12-31"
     }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
         <p class="puzzle-breadcrumb"><a href="../">Home</a> / <a href="./">Noita</a> / The Eye Puzzle</p>
         <h1 class="puzzle-title">The Eye Messages</h1>
         <p class="puzzle-subtitle">"Seeking truth, the wise only find its profound absence."</p>
-        <span class="puzzle-status unsolved">Unsolved</span>
+        <span class="puzzle-status solved">Solved</span>
     </section>
 
     <!-- Context -->
@@ -63,6 +63,21 @@
             <p style="margin-top: var(--space-md);"><strong>Message structure:</strong> Eyes are arranged in rows of up to 39 glyphs. Every second row is offset. The total glyph count in each message is divisible by 3. By grouping into triangular triplets (trigrams), each trigram encodes a base-5 number (000 to 444), giving a range of 0-124 in decimal.</p>
             <p style="margin-top: var(--space-md);"><strong>The breakthrough:</strong> Out of 36 possible reading orders for trigrams, exactly ONE produces an unbroken range of values from 0-82. The probability of this occurring by random chance is approximately 5.8 x 10^-185 (picking the same grain of sand from all sand on Earth, 11 times in a row). This is the accepted "orthodox" reading order.</p>
             <p style="margin-top: var(--space-md);"><strong>Dev confirmation:</strong> The developers have confirmed the eye messages contain a real message. This is not a troll.</p>
+            <p style="margin-top: var(--space-md);"><strong>Resolution: On December 5, 2026, oculo solved the Eye Messages by feeding the community's cryptanalysis progress to an LLM, though the solution was not made public. On December 15, 2026, Gus independently fed the community's progress to an LLM and immediately published the full solution to Reddit and the Noita Discord (<a href="https://noita.wiki.gg/wiki/Eye_Messages#Solution" target="_blank" rel="noopener">Noita Wiki</a>).</strong></p>
+            <details style="margin-top: var(--space-md); background: rgba(245, 230, 200, 0.04); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: var(--radius-sm); padding: 12px 16px;">
+                <summary style="cursor: pointer; color: var(--accent-gold); font-weight: 600;">Spoiler: Show decoded plaintext of all 9 Eye Messages</summary>
+                <ol style="margin: 12px 0 0 20px; padding: 0; color: var(--text-primary); line-height: 1.75;">
+                    <li>What is more valuable gold or the knowledge to make gold? The knowledge to make gold, of course.</li>
+                    <li>What is more valuable life or the knowledge to create life? The knowledge to create life, of course.</li>
+                    <li>What is more valuable happiness or the knowledge to create happiness? The knowledge to create happiness, of course.</li>
+                    <li>If gold has no value, why do seek it? We seek it, so our God can use the riches to gain knowledge.</li>
+                    <li>If our lives have no value, why do we live? We live to serve our God, so that our God may gain knowledge through our lives and deaths.</li>
+                    <li>If happiness has no value, why do we exist? We exist to serve our God, may our God use our empty lives to gain knowledge.</li>
+                    <li>If our God has no eyes, how can our God see? We must give our eyes to our God, so that our God can see what is true.</li>
+                    <li>If our God has no hands, how can our God feel? We must give our hands to our God, so that our God can feel the truth.</li>
+                    <li>If our God has no ears, how can our God hear? We must give our ears to our God, so that our God hear the truth.</li>
+                </ol>
+            </details>
         </div>
 
         <!-- Filters -->
@@ -82,6 +97,16 @@
                 <h3>Puzzle Fundamentals</h3>
             </div>
             <div class="findings-grid">
+
+            <div class="finding-card" data-status="confirmed" id="finding-eye-messages-solved-dec-2026">
+                <span class="finding-card-status confirmed">Confirmed</span>
+                <h3>Eye Messages solved (December 2026)</h3>
+                <p>Solved on December 5, 2026 by oculo (kept private) and independently solved and published on December 15, 2026 by Gus on Reddit and the Noita Discord, by feeding the community's cryptanalysis progress into an LLM. The 9 messages form a numbered series of questions and answers about gold, life, happiness, and serving a god in pursuit of knowledge. <a href="https://noita.wiki.gg/wiki/Eye_Messages#Solution" target="_blank" rel="noopener">Noita Wiki solution</a></p>
+                <div class="finding-card-meta">
+                    <span>Source: oculo, Gus / Noita Wiki</span>
+                    <span>Published December 15, 2026</span>
+                </div>
+            </div>
 
             <div class="finding-card" data-status="confirmed" id="finding-no-in-game-trigger-exists">
                 <span class="finding-card-status confirmed">Confirmed</span>
@@ -307,7 +332,7 @@
         <div class="theory-item" data-explains="finding-messages-share-sections-alignments">
             <span class="theory-rank high">Established</span>
             <h3 class="theory-title">Messages are numbered list entries sharing a template</h3>
-            <p class="theory-desc">First character differs across all 9 messages (numbering). Shared sections near the start suggest a common header or repeated phrase. The plaintext likely follows a structured format, possibly instructions or a narrative with variations.</p>
+            <p class="theory-desc">First character differs across all 9 messages (numbering). Shared sections near the start suggest a common header or repeated phrase. Confirmed by the December 2026 solution: the 9 messages are numbered 1 through 9 and follow three repeating question-and-answer templates.</p>
         </div>
 
         <div class="theory-item" data-explains="finding-isomorphic-cipher-hierarchy-classified,finding-only-2-of-6-possible-groups-remain">
@@ -434,6 +459,12 @@
                 <h3>Wikis</h3>
             </div>
             <div class="resource-category-items">
+                <a href="https://noita.wiki.gg/wiki/Eye_Messages" target="_blank" rel="noopener" class="resource-link doc">
+                    <svg class="resource-link-icon" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <h4>Noita Wiki: Eye Messages</h4>
+                    <p>Official wiki article documenting the message structure, cryptanalysis milestones, and the December 15, 2026 solution.</p>
+                    <span class="resource-author"><strong>Noita Wiki</strong> · December 2026</span>
+                </a>
                 <a href="https://github.com/Lymm37/eye-messages/wiki" target="_blank" class="resource-link doc">
                     <svg class="resource-link-icon" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                     <h4>Eye Messages Wiki</h4>
@@ -554,7 +585,7 @@
     <footer class="site-footer">
         <p>Built by the community. <a href="https://github.com/unsolved-puzzles/unsolved-puzzles">View on GitHub</a></p>
         <p class="footer-tagline">"Seeking truth, the wise only find its profound absence."</p>
-        <p class="page-updated">Last updated: <time datetime="2026-08-01">1 August 2026</time></p>
+        <p class="page-updated">Last updated: <time datetime="2026-12-31">31 December 2026</time></p>
     </footer>
 
     <script src="../assets/js/noita-bg.js"></script>
